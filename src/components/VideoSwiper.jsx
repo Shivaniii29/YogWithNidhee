@@ -10,9 +10,7 @@ import video4 from "../assets/video4.mp4"
 import video5 from "../assets/video5.mp4"
 import video6 from "../assets/video6.mp4"
 
-
-
-
+// Videos should be placed in the public/videos folder
 
 export default function VideoSwiperSection() {
   const videoRefs = useRef([])
@@ -20,6 +18,7 @@ export default function VideoSwiperSection() {
   const [currentIndex, setCurrentIndex] = useState(0)
   const [isAutoPlaying, setIsAutoPlaying] = useState(true)
   const [hoveredVideo, setHoveredVideo] = useState(null)
+  const [isMobile, setIsMobile] = useState(false)
   const containerRef = useRef(null)
 
   const videoTestimonials = [
@@ -29,7 +28,6 @@ export default function VideoSwiperSection() {
       thumbnail: "/yoga-meditation-thumbnail.jpg",
       title: "PCOD/PCOS",
       description: "Start your day with energizing poses",
-    
     },
     {
       id: 2,
@@ -37,7 +35,6 @@ export default function VideoSwiperSection() {
       thumbnail: "/health-success-story-thumbnail.jpg",
       title: "Thyroid",
       description: "Real transformation in 3 months",
-      
     },
     {
       id: 3,
@@ -45,7 +42,6 @@ export default function VideoSwiperSection() {
       thumbnail: "/wellness-exercises-thumbnail.jpg",
       title: "Thyroid",
       description: "Balance hormones naturally",
-      
     },
     {
       id: 4,
@@ -53,7 +49,6 @@ export default function VideoSwiperSection() {
       thumbnail: "/breathwork-practice-thumbnail.jpg",
       title: "Uterous Health",
       description: "Reduce stress and inflammation",
-      
     },
     {
       id: 5,
@@ -61,7 +56,6 @@ export default function VideoSwiperSection() {
       thumbnail: "/evening-relaxation-thumbnail.jpg",
       title: "Natural Concieve",
       description: "Wind down with gentle stretches",
-      
     },
     {
       id: 6,
@@ -69,16 +63,27 @@ export default function VideoSwiperSection() {
       thumbnail: "/nutrition-tips-thumbnail.jpg",
       title: "Healthy Periods",
       description: "PCOD-friendly meal ideas",
-      
     },
   ]
+
+  useEffect(() => {
+    const checkMobile = () => {
+      setIsMobile(window.innerWidth < 768)
+    }
+
+    checkMobile()
+    window.addEventListener("resize", checkMobile)
+
+    return () => window.removeEventListener("resize", checkMobile)
+  }, [])
 
   useEffect(() => {
     if (!isAutoPlaying) return
 
     const interval = setInterval(() => {
       setCurrentIndex((prev) => {
-        if (prev >= 3) {
+        const maxIndex = isMobile ? videoTestimonials.length - 1 : 3
+        if (prev >= maxIndex) {
           return 0
         }
         return prev + 1
@@ -86,16 +91,18 @@ export default function VideoSwiperSection() {
     }, 4000)
 
     return () => clearInterval(interval)
-  }, [isAutoPlaying])
+  }, [isAutoPlaying, isMobile, videoTestimonials.length])
 
   const handlePrevious = () => {
     setIsAutoPlaying(false)
-    setCurrentIndex((prev) => (prev === 0 ? 3 : prev - 1))
+    const maxIndex = isMobile ? videoTestimonials.length - 1 : 3
+    setCurrentIndex((prev) => (prev === 0 ? maxIndex : prev - 1))
   }
 
   const handleNext = () => {
     setIsAutoPlaying(false)
-    setCurrentIndex((prev) => (prev === 3 ? 0 : prev + 1))
+    const maxIndex = isMobile ? videoTestimonials.length - 1 : 3
+    setCurrentIndex((prev) => (prev === maxIndex ? 0 : prev + 1))
   }
 
   const goToSlide = (index) => {
@@ -178,6 +185,8 @@ export default function VideoSwiperSection() {
     }
   }
 
+  const numberOfDots = isMobile ? videoTestimonials.length : 4
+
   return (
     <section className="py-10 bg-gradient-to-b from-white to-teal-50">
       <div className="max-w-7xl mx-auto px-4">
@@ -193,34 +202,35 @@ export default function VideoSwiperSection() {
         </div>
 
         <div className="relative">
-          {/* Navigation Buttons - Desktop */}
           <button
             onClick={handlePrevious}
-            className="hidden md:flex absolute left-0 top-1/2 -translate-y-1/2 -translate-x-4 z-10 bg-white hover:bg-teal-50 text-teal-900 rounded-full p-3 shadow-xl hover:shadow-2xl transition-all duration-300 transform hover:scale-110"
+            className="flex absolute left-0 md:left-0 top-1/2 -translate-y-1/2 -translate-x-2 md:-translate-x-4 z-10 bg-white hover:bg-teal-50 text-teal-900 rounded-full p-2 md:p-3 shadow-xl hover:shadow-2xl transition-all duration-300 transform hover:scale-110"
             aria-label="Previous videos"
           >
-            <ChevronLeft size={28} />
+            <ChevronLeft size={24} className="md:w-7 md:h-7" />
           </button>
 
           <button
             onClick={handleNext}
-            className="hidden md:flex absolute right-0 top-1/2 -translate-y-1/2 translate-x-4 z-10 bg-white hover:bg-teal-50 text-teal-900 rounded-full p-3 shadow-xl hover:shadow-2xl transition-all duration-300 transform hover:scale-110"
+            className="flex absolute right-0 md:right-0 top-1/2 -translate-y-1/2 translate-x-2 md:translate-x-4 z-10 bg-white hover:bg-teal-50 text-teal-900 rounded-full p-2 md:p-3 shadow-xl hover:shadow-2xl transition-all duration-300 transform hover:scale-110"
             aria-label="Next videos"
           >
-            <ChevronRight size={28} />
+            <ChevronRight size={24} className="md:w-7 md:h-7" />
           </button>
 
-          <div className="overflow-hidden max-w-6xl mx-auto" ref={containerRef}>
+          <div className="overflow-hidden max-w-6xl mx-auto px-8 md:px-0" ref={containerRef}>
             <div
-              className="flex gap-6 transition-transform duration-500 ease-in-out"
+              className="flex gap-4 md:gap-6 transition-transform duration-500 ease-in-out"
               style={{
-                transform: `translateX(-${currentIndex * (100 / 3)}%)`,
+                transform: isMobile
+                  ? `translateX(-${currentIndex * 100}%)`
+                  : `translateX(-${currentIndex * (100 / 3)}%)`,
               }}
             >
               {videoTestimonials.map((video, index) => (
                 <div
                   key={video.id}
-                  className="flex-shrink-0 w-[300px] md:w-[320px]"
+                  className="flex-shrink-0 w-full md:w-[300px] lg:w-[320px]"
                   onMouseEnter={() => setIsAutoPlaying(false)}
                   onMouseLeave={() => setIsAutoPlaying(true)}
                 >
@@ -231,7 +241,7 @@ export default function VideoSwiperSection() {
                   >
                     <div
                       className={`relative bg-gradient-to-b from-teal-800 to-teal-900 transition-all duration-300 ${hoveredVideo === index ? "scale-95" : ""}`}
-                      style={{ height: "75vh" }}
+                      style={{ height: isMobile ? "60vh" : "75vh" }}
                     >
                       <video
                         ref={(el) => (videoRefs.current[index] = el)}
@@ -255,10 +265,6 @@ export default function VideoSwiperSection() {
                         </div>
                       )}
 
-                      {/* <div className="absolute top-4 right-4 bg-black/60 backdrop-blur-sm text-white px-3 py-1 rounded-full text-xs font-bold">
-                        {video.duration}
-                      </div> */}
-
                       <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent p-6">
                         <h3 className="text-white font-bold text-lg mb-1">{video.title}</h3>
                         <p className="text-white/90 text-sm">{video.description}</p>
@@ -271,7 +277,7 @@ export default function VideoSwiperSection() {
           </div>
 
           <div className="flex justify-center gap-2 mt-8">
-            {[0, 1, 2, 3].map((index) => (
+            {Array.from({ length: numberOfDots }).map((_, index) => (
               <button
                 key={index}
                 onClick={() => goToSlide(index)}
@@ -285,8 +291,6 @@ export default function VideoSwiperSection() {
             ))}
           </div>
         </div>
-
-        
       </div>
     </section>
   )
