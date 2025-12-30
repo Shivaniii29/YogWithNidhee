@@ -9,7 +9,7 @@ import BookingModal from './components/BookingModal';
 import WhatsAppButton from './components/WhatsAppButton';
 import VideoSwiperSection from './components/VideoSwiper';
 import ProgramsSwiperSection from './components/Programs';
-import SimpleReviews from './components/Reviews';
+// import SimpleReviews from './components/Reviews';
 
 function App() {
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -50,7 +50,7 @@ function App() {
       <ProgramsSwiperSection/>
 
       <VideoSwiperSection/>
-      <SimpleReviews/>
+      {/* <SimpleReviews/> */}
 
       <footer className="bg-gradient-to-r from-teal-900 to-teal-800 text-white py-12">
         <div className="max-w-6xl mx-auto px-4 text-center">
