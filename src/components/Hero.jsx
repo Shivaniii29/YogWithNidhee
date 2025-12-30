@@ -20,11 +20,11 @@ export default function Hero({ onRegister }) {
         </div>
 
         <h1 className="text-5xl md:text-7xl font-extrabold text-white mb-6 leading-tight">
-          <span className="block mb-2">Heal PCOD, Thyroid &</span>
+          <span className="block mb-2">Heal PCOD, Thyroid , </span>
           <span className="bg-gradient-to-r from-yellow-400 to-pink-400 bg-clip-text text-transparent">
-            Fertility Naturally
+            Pre-Natal & Post-Natal
           </span>
-          <span className="block mt-2">with Yoga</span>
+          <span className="block mt-2"> health with Yoga</span>
         </h1>
 
         <p className="text-xl md:text-2xl text-teal-100 mb-10 max-w-3xl mx-auto font-light leading-relaxed">

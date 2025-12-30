@@ -15,7 +15,7 @@ export default function BookingModal({ isOpen, onClose, selectedPlan }) {
   const handleSubmit = (e) => {
     e.preventDefault()
 
-    const message = `Hi! I want to book the *${formData.plan}* plan.%0A%0A*Name:* ${formData.name}%0A*Email:* ${formData.email}%0A*Phone:* ${formData.phone}%0A*Preferred Time:* ${formData.timeSlot}%0A%0APlease share the payment details!`
+    const message = `Hi! I want to book the ${selectedPlan} plan.%0A%0A*Name:* ${formData.name}%0A*Email:* ${formData.email}%0A*Phone:* ${formData.phone}%0A*Preferred Time:* ${formData.timeSlot}%0A%0APlease share the payment details!`
 
     window.open(`https://wa.me/917047791125?text=${message}`, "_blank")
 
